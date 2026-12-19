@@ -32,22 +32,24 @@ function StatCard({ label, value, suffix }) {
 export default function App() {
   const stats = useGithubStats(PROFILE.stats);
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0d0b14] text-zinc-100 flex justify-center">
-      {/* Ornamen hati lembut di background */}
-      <FloatingHeartsBg src="https://res.cloudinary.com/d8gx3jr8/image/upload/f_auto,q_auto,w_128/v1797603903/Vector_3.png" />
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#0d0b14] text-zinc-100 flex justify-center">
+  {/* Ornamen hati lembut di background */}
+  <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden mask-[linear-gradient(to_bottom,transparent_0%,transparent_210px,black_300px,black_100%)]">
+    <FloatingHeartsBg src="https://res.cloudinary.com/d8gx3jr8/image/upload/f_auto,q_auto,w_128/v1797603903/Vector_3.png" />
+  </div>
 
-      <main className="relative z-10 w-full max-w-107.5 pb-14">
-        {/* Banner atas (gradien ungu halus agar tidak dobel dengan avatar) */}
-        <div className="relative h-40 w-full overflow-hidden bg-[#0d0b14]">
-          {PROFILE.bannerUrl && (
-            <img
-              src={PROFILE.bannerUrl}
-              alt=""
-              className="h-full w-full object-cover object-top opacity-45 [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)]"
-            />
-          )}
-          <div className="pointer-events-none absolute inset-0 bg-[#6E34A8]/15" />
-        </div>
+  <main className="relative z-10 mx-auto w-full max-w-107.5 pb-14">
+    {/* Banner atas */}
+    <div className="relative h-64 w-full overflow-hidden bg-[#0d0b14]">
+      {PROFILE.bannerUrl && (
+        <img
+          src={PROFILE.bannerUrl}
+          alt={PROFILE.name}
+          className="h-full w-full object-cover object-[50%_45%] opacity-100 mask-[linear-gradient(to_bottom,black_70%,transparent_100%)]"
+        />
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#6E34A8]/20 via-transparent via-70% to-[#0d0b14]/60" />
+    </div>
 
         {/* Konten utama */}
         <div className="relative z-10 -mt-14 flex flex-col items-center px-5">
@@ -109,10 +111,10 @@ export default function App() {
             ))}
           </div>
 
-          {/* Galeri Experience Photos */}
+          {/* Galeri Taking Pictures */}
           <section className="mt-9 w-full">
             <h2 className="mb-3 text-center font-mono text-[20px] font-medium text-zinc-300">
-              Experience Photos
+              Taking Pictures
             </h2>
             <div className="grid grid-cols-3 gap-0">
               {PROFILE.photos.map((photo) => (

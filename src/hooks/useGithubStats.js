@@ -13,7 +13,7 @@ export function useGithubStats(fallbackStats) {
         if (!active || !data) return;
         setStats([
           { label: "Commits", value: data.commits, suffix: "" },
-          { label: "Streak", value: data.streak, suffix: " Days" },
+          { label: "Streak", value: data.streak, suffix: data.streak === 1 ? " Day" : " Days" },
           { label: "Repositories", value: data.repos, suffix: "" },
         ]);
       })

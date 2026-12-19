@@ -5,41 +5,39 @@
   --font-mono: 'Fira Code', monospace;
 }
 
-@body{
-  background-color: #0D1117;
-  color: #AB9DB8;
+@layer base {
+  body {
+    background-color: #0d0b14;
+    color: #AB9DB8;
+  }
 }
 
 @keyframes heartBubble {
   0% {
-    transform: translate3d(0, 18px, 0) scale(0.92) rotate(-6deg);
+    transform: translate3d(0, 14px, 0) scale(0.86) rotate(-5deg);
     opacity: 0;
   }
-  20% {
-    opacity: var(--heart-opacity, 0.4);
+  25% {
+    opacity: var(--heart-opacity, 0.35);
   }
-  50% {
-    transform: translate3d(var(--drift-x, 10px), -28px, 0) scale(1.04) rotate(6deg);
-    opacity: var(--heart-opacity, 0.4);
-  }
-  85% {
-    opacity: var(--heart-opacity, 0.4);
+  60% {
+    transform: translate3d(var(--drift-x, 10px), -24px, 0) scale(1.02) rotate(5deg);
+    opacity: var(--heart-opacity, 0.35);
   }
   100% {
-    transform: translate3d(calc(var(--drift-x, 10px) * -0.4), -72px, 0) scale(0.96) rotate(-4deg);
+    transform: translate3d(calc(var(--drift-x, 10px) * -0.35), -56px, 0) scale(0.9) rotate(-3deg);
     opacity: 0;
   }
 }
 
 .heart-bubble {
-  animation: heartBubble var(--duration, 9s) ease-in-out var(--delay, 0s) infinite;
+  animation: heartBubble var(--duration, 8s) ease-in-out var(--delay, 0s) infinite;
   will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .heart-bubble {
     animation: none;
-    opacity: 0.15;
+    opacity: 0.12;
   }
 }
-
