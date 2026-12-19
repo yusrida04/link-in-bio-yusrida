@@ -20,6 +20,7 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
         run: |
           node -e '
+            const fs = require("fs");
             const headers = {
               Authorization: `Bearer ${process.env.GH_TOKEN}`,
               "Content-Type": "application/json",
@@ -27,8 +28,14 @@ jobs:
             };
 
             (async () => {
-              const userRes = await fetch(`https://api.github.com/users/${process.env.GH_USER}`, { headers });
+              const userRes = await fetch(`https://api.github.com/users/${process.env.GH_USER}`, {
+                headers: { "User-Agent": "link-in-bio-stats" },
+              });
+              if (!userRes.ok) throw new Error(`REST error: ${userRes.status}`);
               const user = await userRes.json();
+
+              let commits = 0;
+              let streak = 0;
 
               const query = `
                 query($login: String!) {
@@ -54,23 +61,32 @@ jobs:
                 body: JSON.stringify({ query, variables: { login: process.env.GH_USER } }),
               });
               const gql = await gqlRes.json();
-              const cal = gql.data.user.contributionsCollection.contributionCalendar;
-              const days = cal.weeks.flatMap((w) => w.contributionDays);
 
-              let streak = 0;
-              for (let i = days.length - 1; i >= 0; i--) {
-                if (days[i].contributionCount > 0) streak++;
-                else if (streak > 0) break;
+              const cal = gql?.data?.user?.contributionsCollection?.contributionCalendar;
+              if (cal) {
+                const days = cal.weeks.flatMap((w) => w.contributionDays);
+                for (let i = days.length - 1; i >= 0; i--) {
+                  if (days[i].contributionCount > 0) streak++;
+                  else if (streak > 0) break;
+                }
+                commits = cal.totalCommitContributions ?? 0;
+              } else {
+                console.log("GraphQL fallback response:", JSON.stringify(gql));
+                const existingPath = "public/github-stats.json";
+                if (fs.existsSync(existingPath)) {
+                  const prev = JSON.parse(fs.readFileSync(existingPath, "utf8"));
+                  commits = prev.commits ?? 0;
+                  streak = prev.streak ?? 0;
+                }
               }
 
-              const fs = require("fs");
               fs.mkdirSync("public", { recursive: true });
               fs.writeFileSync(
                 "public/github-stats.json",
                 JSON.stringify(
                   {
                     repos: user.public_repos ?? 0,
-                    commits: cal.totalCommitContributions ?? 0,
+                    commits,
                     streak,
                     updatedAt: new Date().toISOString(),
                   },
@@ -78,7 +94,10 @@ jobs:
                   2
                 )
               );
-            })();
+            })().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
           '
 
       - name: Commit updated stats
@@ -87,4 +106,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/github-stats.json
           git diff --staged --quiet || git commit -m "chore: sync github stats"
-          git push
+          git push origin "HEAD:${{ github.ref_name }}"
