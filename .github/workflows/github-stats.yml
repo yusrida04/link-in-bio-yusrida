@@ -35,8 +35,9 @@ jobs:
                       totalCount
                     }
                     contributionsCollection {
+                      totalCommitContributions
                       contributionCalendar {
-                        totalCommitContributions
+                        totalContributions
                         weeks {
                           contributionDays {
                             date
@@ -62,7 +63,8 @@ jobs:
                 throw new Error(`GraphQL failed (${gqlRes.status}): ${JSON.stringify(gql)}`);
               }
 
-              const cal = userData.contributionsCollection.contributionCalendar;
+              const contrib = userData.contributionsCollection;
+              const cal = contrib.contributionCalendar;
               const days = cal.weeks.flatMap((w) => w.contributionDays);
 
               let streak = 0;
@@ -77,7 +79,7 @@ jobs:
                 JSON.stringify(
                   {
                     repos: userData.repositories.totalCount ?? 0,
-                    commits: cal.totalCommitContributions ?? 0,
+                    commits: contrib.totalCommitContributions ?? 0,
                     streak,
                     updatedAt: new Date().toISOString(),
                   },
