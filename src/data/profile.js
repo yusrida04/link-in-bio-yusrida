@@ -9,7 +9,7 @@ export const PROFILE = {
   socials: [
     {
       name: "Instagram",
-      href: "https://instagram.com/username",
+      href: "https://www.instagram.com/yusrida_sihite/",
       icon: "instagram",
       iconUrl: cldIcon(
         "https://res.cloudinary.com/d8gx3jr8/image/upload/v1797645674/Social_Icons.png"
@@ -17,7 +17,7 @@ export const PROFILE = {
     },
     {
       name: "LinkedIn",
-      href: "https://linkedin.com/in/username",
+      href: "https://www.linkedin.com/in/yusrida-jelianti-sihite/",
       icon: "linkedin",
       iconUrl: cldIcon(
         "https://res.cloudinary.com/d8gx3jr8/image/upload/v1797645674/Social_Icons_1.png"
@@ -25,7 +25,7 @@ export const PROFILE = {
     },
     {
       name: "GitHub",
-      href: "https://github.com/username",
+      href: "https://github.com/yusrida04",
       icon: "github",
       iconUrl: cldIcon(
         "https://res.cloudinary.com/d8gx3jr8/image/upload/v1797645674/Social_Icons_2.png"
@@ -33,7 +33,7 @@ export const PROFILE = {
     },
     {
       name: "Discord",
-      href: "https://discord.com/users/username",
+      href: "https://discordapp.com/users/1275756262231117826",
       icon: "discord",
       iconUrl: cldIcon(
         "https://res.cloudinary.com/d8gx3jr8/image/upload/v1797645674/Social_Icons_3.png"
@@ -51,7 +51,7 @@ export const PROFILE = {
     { label: "Email Me", href: "mailto:email@domain.com" },
   ],
   photos: [
-    { src: "/exp-1.webp", alt: "DevFest Medan 2026" },
+    { src: "", alt: "DevFest Medan 2026" },
     { src: "/exp-2.webp", alt: "Youth Ranger Indonesia" },
     { src: "/exp-3.webp", alt: "Matematika Fair 2026" },
     { src: "/exp-4.webp", alt: "Dokumentasi kegiatan 4" },

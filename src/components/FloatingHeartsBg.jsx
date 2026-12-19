@@ -30,7 +30,7 @@ export default function FloatingHeartsBg({
       className="pointer-events-none fixed inset-0 z-0 flex justify-center overflow-hidden"
       aria-hidden="true"
     >
-      <div className="relative h-full w-full max-w-[430px]">
+      <div className="relative h-full w-full max-w-107.5">
         {HEARTS.map((h, idx) => {
           const filters = [
             h.blur > 0 ? `blur(${h.blur}px)` : "",

@@ -1,0 +1,90 @@
+name: Sync GitHub Stats
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch GitHub stats
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          node -e '
+            const headers = {
+              Authorization: `Bearer ${process.env.GH_TOKEN}`,
+              "Content-Type": "application/json",
+              "User-Agent": "link-in-bio-stats",
+            };
+
+            (async () => {
+              const userRes = await fetch(`https://api.github.com/users/${process.env.GH_USER}`, { headers });
+              const user = await userRes.json();
+
+              const query = `
+                query($login: String!) {
+                  user(login: $login) {
+                    contributionsCollection {
+                      contributionCalendar {
+                        totalCommitContributions
+                        weeks {
+                          contributionDays {
+                            date
+                            contributionCount
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              `;
+
+              const gqlRes = await fetch("https://api.github.com/graphql", {
+                method: "POST",
+                headers,
+                body: JSON.stringify({ query, variables: { login: process.env.GH_USER } }),
+              });
+              const gql = await gqlRes.json();
+              const cal = gql.data.user.contributionsCollection.contributionCalendar;
+              const days = cal.weeks.flatMap((w) => w.contributionDays);
+
+              let streak = 0;
+              for (let i = days.length - 1; i >= 0; i--) {
+                if (days[i].contributionCount > 0) streak++;
+                else if (streak > 0) break;
+              }
+
+              const fs = require("fs");
+              fs.mkdirSync("public", { recursive: true });
+              fs.writeFileSync(
+                "public/github-stats.json",
+                JSON.stringify(
+                  {
+                    repos: user.public_repos ?? 0,
+                    commits: cal.totalCommitContributions ?? 0,
+                    streak,
+                    updatedAt: new Date().toISOString(),
+                  },
+                  null,
+                  2
+                )
+              );
+            })();
+          '
+
+      - name: Commit updated stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/github-stats.json
+          git diff --staged --quiet || git commit -m "chore: sync github stats"
+          git push

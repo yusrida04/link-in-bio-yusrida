@@ -4,6 +4,7 @@ import {
   FaGithub,
   FaDiscord,
 } from "react-icons/fa6";
+import { useGithubStats } from "./hooks/useGithubStats";
 import { PROFILE } from "./data/profile";
 import { useCountUp } from "./hooks/useCountUp";
 import FloatingHeartsBg from "./components/FloatingHeartsBg";
@@ -29,6 +30,7 @@ function StatCard({ label, value, suffix }) {
 }
 
 export default function App() {
+  const stats = useGithubStats(PROFILE.stats);
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0d0b14] text-zinc-100 flex justify-center">
       {/* Ornamen hati lembut di background */}
@@ -50,7 +52,7 @@ export default function App() {
         {/* Konten utama */}
         <div className="relative z-10 -mt-14 flex flex-col items-center px-5">
           {/* Avatar */}
-          <div className="h-24 w-24 overflow-hidden rounded-full border-2 border-purple-500 bg-zinc-900 shadow-[0_0_25px_rgba(168,85,247,0.35)]">
+          <div className="h-24 w-24 overflow-hidden rounded-full border-2 border-[#6E34A8] bg-zinc-900 shadow-[0_0_25px_rgba(168,85,247,0.35)]">
             <img
               src={PROFILE.avatarUrl}
               alt={PROFILE.name}
@@ -77,7 +79,7 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={item.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600 text-white transition hover:-translate-y-0.5 hover:bg-purple-500"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6E34A8] text-white transition hover:-translate-y-0.5 hover:bg-[#7E3FC2]"
                 >
                   {Icon ? <Icon className="h-5 w-5" /> : null}
                 </a>
@@ -87,7 +89,7 @@ export default function App() {
 
           {/* Statistik Count-Up */}
           <div className="mt-6 grid w-full grid-cols-3 gap-2.5 text-[#AB9DB8]">
-            {PROFILE.stats.map((stat) => (
+            {stats.map((stat) => (
               <StatCard key={stat.label} {...stat} />
             ))}
           </div>
@@ -100,7 +102,7 @@ export default function App() {
                 href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                className="group relative flex h-12 w-full items-center justify-center rounded-xl bg-purple-600 px-4 text-sm font-semibold text-[#F0F6FC] shadow-lg shadow-purple-900/30 transition hover:bg-purple-500 active:scale-[0.99]"
+                className="group relative flex h-12 w-full items-center justify-center rounded-xl bg-[#6E34A8] px-4 text-sm font-semibold text-[#F0F6FC] shadow-lg shadow-purple-900/30 transition hover:bg-[#7E3FC2] active:scale-[0.99]"
               >
                 <span>{link.label}</span>
               </a>
