@@ -16,7 +16,7 @@ jobs:
 
       - name: Fetch GitHub stats
         env:
-          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: |
           node -e '
