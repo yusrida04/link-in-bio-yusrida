@@ -38,15 +38,15 @@ export default function App() {
 
       <main className="relative z-10 w-full max-w-107.5 pb-14">
         {/* Banner atas (gradien ungu halus agar tidak dobel dengan avatar) */}
-        <div className="relative h-64 w-full overflow-hidden bg-linear-to-b from-purple-900/40 via-[#1a1329] to-[#0d0b14]">
+        <div className="relative h-40 w-full overflow-hidden bg-[#0d0b14]">
           {PROFILE.bannerUrl && (
             <img
               src={PROFILE.bannerUrl}
               alt=""
-              className="h-full w-full object-cover opacity-35"
+              className="h-full w-full object-cover object-top opacity-45 [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)]"
             />
           )}
-          <div className="absolute inset-0 bg-linear-to-t from-[#0d0b14] via-[#0d0b14]/40 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-[#6E34A8]/15" />
         </div>
 
         {/* Konten utama */}
