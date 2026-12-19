@@ -1,27 +1,29 @@
 import {
-  Code2,
-  Briefcase,
-  Camera,
-} from "lucide-react";
+  FaInstagram,
+  FaLinkedinIn,
+  FaGithub,
+  FaDiscord,
+} from "react-icons/fa6";
 import { PROFILE } from "./data/profile";
 import { useCountUp } from "./hooks/useCountUp";
 import FloatingHeartsBg from "./components/FloatingHeartsBg";
 
-const iconMap = {
-  github: Code2,
-  linkedin: Briefcase,
-  instagram: Camera,
+const socialIconMap = {
+  instagram: FaInstagram,
+  linkedin: FaLinkedinIn,
+  github: FaGithub,
+  discord: FaDiscord,
 };
 
 function StatCard({ label, value, suffix }) {
   const animated = useCountUp(value);
   return (
-    <div className="rounded-xl border border-white/10 bg-white/3 px-2 py-3 text-center backdrop-blur-sm">
-      <div className="font-mono text-lg font-bold text-white tabular-nums">
+    <div className="rounded-xl border border-[#353D48] bg-[#161B22] px-2 py-3 text-center backdrop-blur-sm">
+      <div className="font-mono text-[20px] font-bold text-[#AB9DB8] tabular-nums">
         {animated.toLocaleString("en-US")}
         {suffix}
       </div>
-      <div className="mt-0.5 text-[11px] text-zinc-400">{label}</div>
+      <div className="mt-0.5 text-[12px] text-[#AB9DB8]">{label}</div>
     </div>
   );
 }
@@ -34,7 +36,7 @@ export default function App() {
 
       <main className="relative z-10 w-full max-w-107.5 pb-14">
         {/* Banner atas (gradien ungu halus agar tidak dobel dengan avatar) */}
-        <div className="relative h-44 w-full overflow-hidden bg-linear-to-b from-purple-900/40 via-[#1a1329] to-[#0d0b14]">
+        <div className="relative h-64 w-full overflow-hidden bg-linear-to-b from-purple-900/40 via-[#1a1329] to-[#0d0b14]">
           {PROFILE.bannerUrl && (
             <img
               src={PROFILE.bannerUrl}
@@ -46,7 +48,7 @@ export default function App() {
         </div>
 
         {/* Konten utama */}
-        <div className="-mt-14 flex flex-col items-center px-5">
+        <div className="relative z-10 -mt-14 flex flex-col items-center px-5">
           {/* Avatar */}
           <div className="h-24 w-24 overflow-hidden rounded-full border-2 border-purple-500 bg-zinc-900 shadow-[0_0_25px_rgba(168,85,247,0.35)]">
             <img
@@ -57,17 +59,17 @@ export default function App() {
           </div>
 
           {/* Nama & Role */}
-          <h1 className="mt-4 text-center text-base tracking-wider text-white font-sans">
+          <h1 className="mt-4 text-center text-[14px] tracking-wider text-[#F0F6FC] font-sans">
             {PROFILE.name}
           </h1>
-          <p className="mt-1 text-center font-mono text-s text-zinc-400">
+          <p className="mt-1 text-center font-mono text-[14px] text-[#AB9DB8]">
             {PROFILE.role}
           </p>
 
           {/* Ikon Sosial */}
           <div className="mt-5 flex items-center gap-3">
             {PROFILE.socials.map((item) => {
-              const Icon = iconMap[item.icon];
+              const Icon = socialIconMap[item.icon];
               return (
                 <a
                   key={item.name}
@@ -77,50 +79,44 @@ export default function App() {
                   aria-label={item.name}
                   className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600 text-white transition hover:-translate-y-0.5 hover:bg-purple-500"
                 >
-                  <Icon className="h-5 w-5" />
+                  {Icon ? <Icon className="h-5 w-5" /> : null}
                 </a>
               );
             })}
           </div>
 
           {/* Statistik Count-Up */}
-          <div className="mt-6 grid w-full grid-cols-3 gap-2.5">
+          <div className="mt-6 grid w-full grid-cols-3 gap-2.5 text-[#AB9DB8]">
             {PROFILE.stats.map((stat) => (
               <StatCard key={stat.label} {...stat} />
             ))}
           </div>
 
-          {/* 3 Tombol Utama (tanpa ikon kiri) */}
+          {/* Tombol Utama (tanpa ikon kiri) */}
           <div className="mt-6 flex w-full flex-col gap-3">
-            {PROFILE.links.map((link) => {
-              const Icon = iconMap[link.icon];
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                  className="group relative flex h-12 w-full items-center justify-center rounded-xl bg-purple-600 px-4 text-sm font-semibold text-white shadow-lg shadow-purple-900/30 transition hover:bg-purple-500 active:scale-[0.99]"
-                >
-                  {Icon ? (
-                    <Icon className="absolute left-4 h-4 w-4 opacity-80 transition group-hover:opacity-100" />
-                  ) : null}
-                  <span>{link.label}</span>
-                </a>
-              );
-            })}
+            {PROFILE.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                className="group relative flex h-12 w-full items-center justify-center rounded-xl bg-purple-600 px-4 text-sm font-semibold text-[#F0F6FC] shadow-lg shadow-purple-900/30 transition hover:bg-purple-500 active:scale-[0.99]"
+              >
+                <span>{link.label}</span>
+              </a>
+            ))}
           </div>
 
           {/* Galeri Experience Photos */}
           <section className="mt-9 w-full">
-            <h2 className="mb-3 text-center font-mono text-sm font-medium text-zinc-300">
+            <h2 className="mb-3 text-center font-mono text-[20px] font-medium text-zinc-300">
               Experience Photos
             </h2>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-0">
               {PROFILE.photos.map((photo) => (
                 <div
                   key={photo.src}
-                  className="aspect-square overflow-hidden rounded-xl border border-white/10 bg-white/4"
+                  className="aspect-square overflow-hidden border border-white/10 bg-white/4"
                 >
                   <img
                     src={photo.src}
